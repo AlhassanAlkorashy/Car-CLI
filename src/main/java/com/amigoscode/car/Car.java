@@ -2,43 +2,58 @@ package com.amigoscode.car;
 
 import java.math.BigDecimal;
 import java.util.Objects;
+import java.util.UUID;
 
 public class Car {
-    private String regNumber;
-    private BigDecimal rentalPricePerDay;
-    private Brand brand;
-
+    private UUID carID;
+    private String model;
+    private int productionYear;
+    private Brand carBrand;
+    private String registrationNumber;
+    private BigDecimal dailyRentPrice;
     private boolean isElectric;
 
-    public Car(String regNumber, BigDecimal rentalPricePerDay, Brand brand, boolean isElectric) {
-        this.regNumber = regNumber;
-        this.rentalPricePerDay = rentalPricePerDay;
-        this.brand = brand;
+    public Car(UUID carID, String registrationNumber, BigDecimal dailyRentPrice,
+               Brand carBrand, String model, int productionYear, boolean isElectric) {
+        this.carID = carID;
+        this.registrationNumber = registrationNumber;
+        this.dailyRentPrice = dailyRentPrice;
+        this.carBrand = carBrand;
+        this.model = model;
+        this.productionYear = productionYear;
         this.isElectric = isElectric;
     }
 
-    public String getRegNumber() {
-        return regNumber;
+    public UUID getCarID() {
+        return carID;
     }
 
-    public void setRegNumber(String regNumber) {
-        this.regNumber = regNumber;
+    public void setCarID(UUID carID) {
+        this.carID = carID;
     }
 
-    public BigDecimal getRentalPricePerDay() {
-        return rentalPricePerDay;
+    public Brand getCarBrand() {
+        return carBrand;
     }
 
-    public void setRentalPricePerDay(BigDecimal rentalPricePerDay) {
-        this.rentalPricePerDay = rentalPricePerDay;
+    public void setCarBrand(Brand carBrand) {
+        this.carBrand = carBrand;
     }
 
-    public Brand getBrand() {
-        return brand;
+    public String getRegistrationNumber() {
+        return registrationNumber;
     }
 
-    public void setBrand(Brand brand) {
-        this.brand = brand;
+    public void setRegistrationNumber(String registrationNumber) {
+        this.registrationNumber = registrationNumber;
+    }
+
+    public BigDecimal getDailyRentPrice() {
+        return dailyRentPrice;
+    }
+
+    public void setDailyRentPrice(BigDecimal dailyRentPrice) {
+        this.dailyRentPrice = dailyRentPrice;
     }
 
     public boolean isElectric() {
@@ -46,29 +61,55 @@ public class Car {
     }
 
     public void setElectric(boolean electric) {
-        isElectric = electric;
+        this.isElectric = electric;
     }
+
+    public int getProductionYear() {
+        return productionYear;
+    }
+
+    public void setProductionYear(int productionYear) {
+        this.productionYear = productionYear;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
 
     @Override
     public String toString() {
         return "Car{" +
-                "regNumber='" + regNumber + '\'' +
-                ", rentalPricePerDay=" + rentalPricePerDay +
-                ", brand=" + brand +
-                ", isElectric=" + isElectric +
+                "carID=" + carID +
+                ", model='" + model + '\'' +
+                ", productionYear=" + productionYear +
+                ", brand=" + carBrand +
+                ", regNo='" + registrationNumber + '\'' +
+                ", dailyPrice=" + dailyRentPrice +
+                ", electric=" + isElectric +
                 '}';
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Car car = (Car) o;
-        return isElectric == car.isElectric && Objects.equals(regNumber, car.regNumber) && Objects.equals(rentalPricePerDay, car.rentalPricePerDay) && brand == car.brand;
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        Car car = (Car) object;
+        return Objects.equals(carID, car.carID)
+                && productionYear == car.productionYear
+                && isElectric == car.isElectric
+                && Objects.equals(model, car.model)
+                && carBrand == car.carBrand
+                && Objects.equals(registrationNumber, car.registrationNumber)
+                && Objects.equals(dailyRentPrice, car.dailyRentPrice);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(regNumber, rentalPricePerDay, brand, isElectric);
+        return Objects.hash(carID, model, productionYear, carBrand, registrationNumber, dailyRentPrice, isElectric);
     }
 }

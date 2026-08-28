@@ -1,8 +1,15 @@
 package com.amigoscode.car;
 
 public enum Brand {
-    TESLA,
-    VW,
+    PROTON,
+    BMW,
     MERCEDES,
-    AUDI
+    TOYOTA,
+    NISSAN,
+    HONDA,
+    HYUNDAI,
+    KIA,
+    VOLVO,
+    FIAT,
+    SEAT
 }

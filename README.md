@@ -921,7 +921,7 @@ Write unit tests for all services and DAO implementations (array and file only â
 
 | Class | Dependencies to mock | What to test |
 |-------|---------------------|-------------|
-| `CarBookingService` | `CarBookingDao`, `CarService`, `UserService` | Book car, delete booking, get bookings, find by ID |
+| `CarBookingServices` | `CarBookingDao`, `CarService`, `UserService` | Book car, delete booking, get bookings, find by ID |
 | `CarService` | `CarDao` | Get all cars, find by ID, get electric cars |
 | `UserService` | `UserDao` | Get all users, find by ID |
 
@@ -1417,7 +1417,7 @@ Write unit tests for services and integration tests for controllers.
 
 | Class | Dependencies to mock | What to test |
 |-------|---------------------|-------------|
-| `CarBookingService` | `CarBookingRepository`, `CarService`, `UserService` | Book car, delete booking, get bookings, find by user |
+| `CarBookingServices` | `CarBookingRepository`, `CarService`, `UserService` | Book car, delete booking, get bookings, find by user |
 | `CarService` | `CarRepository` | Get all cars, find by ID, get available, get electric |
 | `UserService` | `AppUserRepository` | Get all users, find by ID |
 
